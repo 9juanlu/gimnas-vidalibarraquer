@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empresa Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Gimnàs Vidal i Barraquer</h1>
+  <p>Benvingut</p>
+</header>
+
+<section>
+    <h2>Vídeo promocional</h2>
+    <iframe width="1335" height="751" src="https://www.youtube.com/embed/pQLQZZvZkWQ" title="videopromocional" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</section>
+
+<section>
+  <h2>Podcast corporatiu</h2>
+  <audio controls>
+    <source src="podcast.wav" type="audio/mpeg">
+  </audio>
+</section>
+
+<section>
+  <h2>Galeria d'imatges</h2>
+  <div class="carousel">
+    <img src="fotos/foto1.JPG" class="active">
+    <img src="fotos/foto2.jpeg">
+    <img src="fotos/foto3.jpeg">
+  </div>
+  <button class="btn" onclick="prevImage()">Anterior</button>
+  <button class="btn" onclick="nextImage()">Següent</button>
+</section>
+
+<section>
+  <h2>On estem</h2>
+  <div class="map-responsive">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1502.8379119008864!2d1.244251879159609!3d41.11977046662627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a3fd2eed85f6a3%3A0x47308b4ab91cb9ef!2sInstitut%20Francesc%20Vidal%20i%20Barraquer!5e0!3m2!1ses!2ses!4v1775473315885!5m2!1ses!2ses" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<section id="infografia">
+  <h2>Infografia del Gimnàs - Vidal I Barraquer </h2>
+  <div class="infografia-container">
+
+  
+    <div class="card" onclick="toggleInfo('serveis-info')">
+      <h3>Serveis que oferim</h3>
+      <p class="brief">Entrenament personal, Classes grupals, Nutrició</p>
+      <div class="info" id="serveis-info">
+        <ul>
+          <li>Entrenament personalitzat</li>
+          <li>Classes grupals: Yoga, HIIT, Pilates</li>
+          <li>Plans de nutrició i dietes personalitzades</li>
+        </ul>
+      </div>
+    </div>
+
+ 
+    <div class="card" onclick="toggleInfo('equipament-info')">
+      <h3>Equipament i instal·lacions</h3>
+      <p class="brief">Peses lliures, Cardio, Zona funcional</p>
+      <div class="info" id="equipament-info">
+        <ul>
+          <li>Pistes de cardio i bicicletes</li>
+          <li>Peses lliures i màquines de força</li>
+          <li>Zonas funcionals i entrenament en grup</li>
+        </ul>
+      </div>
+    </div>
+
+    
+    <div class="card" onclick="toggleInfo('funcionament-info')">
+      <h3>Funcionament del gimnàs</h3>
+      <p class="brief">Horaris i procés d’inscripció</p>
+      <div class="info" id="funcionament-info">
+        <ul>
+          <li>Horaris: Dilluns-Divendres 6h–22h, Dissabte 8h–20h</li>
+          <li>Procés d’inscripció: Registrat → Prova gratuïta → Entrena</li>
+        </ul>
+      </div>
+    </div>
+
+  
+    <div class="card" onclick="toggleInfo('valors-info')">
+      <h3>Valors corporatius</h3>
+      <p class="brief">Salut, Comunitat, Motivació</p>
+      <div class="info" id="valors-info">
+        <ul>
+          <li>Promovem l’estil de vida saludable</li>
+          <li>Creem comunitat i suport mutu</li>
+          <li>Motivació per superar objectius</li>
+        </ul>
+      </div>
+    </div>
+
+   
+    <div class="card" onclick="toggleInfo('promo-info')">
+      <h3>Promocions especials</h3>
+      <p class="brief">1 setmana gratis, descomptes per estudiants</p>
+      <div class="info" id="promo-info">
+        <ul>
+          <li>1 setmana d’entrada gratuïta</li>
+          <li>10% de descompte per estudiants</li>
+          <li>Inscripció online fàcil i ràpida</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function toggleInfo(id) {
+  const elem = document.getElementById(id);
+  if (elem.style.display === 'block') {
+    elem.style.display = 'none';
+  } else {
+    elem.style.display = 'block';
+  }
+}
+</script>
+
+<footer>
+  <p>© 2026 Gimnàs vidal i barraquer</p>
+</footer>
+
+<script>
+  let index = 0;
+  const images = document.querySelectorAll('.carousel img');
+
+  function showImage(i) {
+    images.forEach(img => img.classList.remove('active'));
+    images[i].classList.add('active');
+  }
+
+  function nextImage() {
+    index = (index + 1) % images.length;
+    showImage(index);
+  }
+
+  function prevImage() {
+    index = (index - 1 + images.length) % images.length;
+    showImage(index);
+  }
+</script>
+
+</body>
+</html>
